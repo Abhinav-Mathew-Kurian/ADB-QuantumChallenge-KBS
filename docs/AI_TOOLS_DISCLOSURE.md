@@ -7,7 +7,7 @@ The challenge brief asks entrants to disclose any AI use in the submission packa
 | Tool | Provider | Used for |
 |---|---|---|
 | **Claude Code** (Claude Opus model family) | Anthropic | **Coding:** Python, TypeScript and Node.js code, tests, evidence scripts, and the scripted recording of the demo film, all under the team's direction. **Research:** finding and reading the papers the brief cites and the further literature in our references. **Writing:** drafting status notes and documentation, including this repository's documents. |
-| **ElevenLabs** text-to-speech | ElevenLabs | The narration voice in `evidence/Model run video.mp4`. The narration script was written by the team (with drafting help from Claude Code) and timed to the film. The voice is synthetic, not a recording of a team member. |
+| **ElevenLabs** text-to-speech | ElevenLabs | The narration voice in `evidence/Model run video.mp4` and `evidence/Catastrophe bond digital twin.mp4`. The narration script was written by the team (with drafting help from Claude Code) and timed to the film. The voice is synthetic, not a recording of a team member. |
 
 ## What AI is *not*
 
@@ -38,6 +38,14 @@ The challenge brief asks entrants to disclose any AI use in the submission packa
    - no quantum-advantage claim;
    - no hardware-execution claim;
    - no forecast.
+
+## We also have: the catastrophe bond digital twin
+
+The digital twin and its film were made under the same controls:
+- Each build phase was tested on its own.
+- The contract rules are checked against the published historical payouts (21 of 21) and ADB's reference values (25 of 25).
+- Its sample results were exported by script from live runs.
+- The film's recorder stops if the screen does not match the narration.
 
 ## Human responsibility
 

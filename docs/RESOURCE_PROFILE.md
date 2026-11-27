@@ -162,3 +162,16 @@ The gap closes by about **1,800×** from n = 2 to n = 64.
 | Service stack | FastAPI 0.142.2, pydantic 2.13.5, uvicorn 0.54.0; Node.js gateway with MongoDB; React + TypeScript front end |
 | Simulators | Aer state vector (gate-level, noise models); Aer MPS (large-circuit validation); certified invariant-plane executor for deep ideal runs |
 | Frozen demo run | about 65 s for the full freeze (three identical runs, worst cases, budget study) on the laptop |
+
+## 8. We also have: the digital twin's conditional circuits
+
+The catastrophe bond digital twin asks for one quantum estimate after every event. Each estimate is the 13-qubit structured loader rebuilt for the time left in the term (ideal simulation; IQAE on the certified invariant-plane executor).
+
+| Run | Qubits | Max circuit depth | Rounds · shots · max Grover power | Oracle calls |
+|---|---|---|---|---|
+| Both notes wiped out, at issue (3 years left) | 13 | 4,020,170 | 9 · 270 · 804 | 38,550 |
+| Both notes wiped out, after the second quake | 13 | 6,249,754 | 9 · 270 · 1,559 | 73,350 |
+| Kyrgyz note wiped out, at issue | 13 | 613,262 | 7 · 210 · 154 | 7,380 |
+| Kyrgyz note wiped out, earthquake cover used up | 13 | 2,215,898 | 9 · 270 · 557 | 26,100 |
+
+A full run of four or five checkpoints takes about 0.1 s on the laptop simulator. A settled checkpoint (outcome already certain) runs no circuit.

@@ -158,6 +158,41 @@ The demo answers one question. The underlying engine also covers:
 
 See [RESULTS_AND_VALIDATION.md](RESULTS_AND_VALIDATION.md) and [RESOURCE_PROFILE.md](RESOURCE_PROFILE.md). Parameters without a published calibration (the cascade probabilities, and countries beyond the two calibrated ones) are labelled **illustrative** wherever they appear.
 
+## 12. We also have: the catastrophe bond digital twin
+
+The joint wipe-out question works on the model's states. We also have a **contract digital twin** of the two ADB notes, which produces those states from events, through each note's own contract.
+
+**Contract rules, event by event.**
+- **Qualification.** An earthquake is judged by its epicentre against the note's own minimum-magnitude table for its 0.5° box: shallow up to 40 km, deep 40–125 km. The same epicentre can reach different steps for the two notes.
+- **Payout.** Payouts are 25% steps of the US$70m earthquake cover, capped by the cover left. Rainfall pays the full US$10m once when the 21-day index exceeds 0.85.
+- **Timing.** Principal is cut on the first monthly payment date at least five business days after the report.
+- **Interest.** Compounded SOFR on the principal still invested. A period is *calculated* where the published SOFR Index covers it, and *projected* where an assumed rate fills in.
+- **Redemption** at maturity, of whatever principal is left. Money is exact decimal, never floating point.
+
+**Joint events.** An event is entered once and read by both notes, each against its own contract. Both notes are then shown on one time axis.
+
+**The quantum link (conditional circuit).** After every event, the twin hands over the state: each note's earthquake quarter steps and rainfall payout, plus the years left in the term. Every stream in the model is Poisson with state-independent rates, and both caps are monotone. So the outcome from the current state s₀ is cap(s₀ + D), where D is the capped increment over the time left. D has the same structured law as the full-term loader, with the horizon shortened.
+
+The circuit is therefore the same **13-qubit** structured loader (§3), rebuilt for the remaining horizon. Its payoff rotation reads the shifted, capped state:
+
+| Block | Registers | What it does |
+|---|---|---|
+| 1. Shared quakes | E (3 qubits, latent) | loads the number of shared earthquakes over the years left |
+| 2. Each note's quake steps | a, b (3 qubits each), given E | Kyrgyz and Tajik quarter steps from shared and own quakes |
+| 3. Rainfall | S (1 qubit, latent); r₁, r₂ (1 qubit each), given S | shared rainfall trigger, then each note's rainfall |
+| 4. Payoff rotation | objective (1 qubit), controlled by a, b, r₁, r₂ | writes the outcome of "today's state + loaded future" as an amplitude |
+| 5. Grover operator | all 13 | Q = A S₀ A† Sχ applied k times (k grows each IQAE round); then the objective qubit is measured |
+
+Two kinds of outcome are estimated with IQAE:
+- **both notes wiped out**, where the payoff reads both notes' registers;
+- **one note wiped out**, where the payoff reads only that note's registers. The other note is still loaded, because shared quakes and rainfall tie the two notes together.
+
+When the outcome can no longer change (for example, the note is already wiped out), the checkpoint is reported as settled and no circuit is run. The exact value is computed alongside, only as a check: it never feeds into the estimate.
+
+**Evidence.** Every run has input hashes, a configuration and rule version, a manifest of states and cashflows and an output hash. The run is replayed once and compared byte for byte. Events live in an append-only, hash-chained ledger.
+
+Results: [RESULTS_AND_VALIDATION.md §6](RESULTS_AND_VALIDATION.md#6-we-also-have-the-catastrophe-bond-digital-twin). Circuit resources: [RESOURCE_PROFILE.md §8](RESOURCE_PROFILE.md#8-we-also-have-the-digital-twins-conditional-circuits).
+
 ## References
 
 - Brassard, G., Høyer, P., Mosca, M., Tapp, A. (2002). Quantum amplitude amplification and estimation. *Contemporary Mathematics* 305.

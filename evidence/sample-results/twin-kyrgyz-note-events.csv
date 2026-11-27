@@ -1,0 +1,5 @@
+event,peril,happened,qualification,payout_rate,raw_payout_usd,paid_usd_after_cap,report_delivered,principal_reduced_on,principal_before_usd,principal_after_usd
+EQ-HZ-001,earthquake,2027-03-01,QUALIFIED,0.75,52500000.0000,52500000.0000,2027-03-02,2027-03-30,80000000.00,27500000.0000
+EQ-HZ-002,earthquake,2027-06-15,QUALIFIED,1.00,70000000.0000,17500000.0000,2027-06-16,2027-06-30,27500000.0000,10000000.0000
+EP-HZ-001,extreme_precipitation,2027-07-04,QUALIFIED,1,10000000.00,10000000.00,2027-07-26,2027-08-31,10000000.0000,0.0000
+EQ-HZ-003-NOT-ACCEPTED,earthquake,2027-07-01,QUALIFIED,1.00,70000000.0000,0,,n/a,,

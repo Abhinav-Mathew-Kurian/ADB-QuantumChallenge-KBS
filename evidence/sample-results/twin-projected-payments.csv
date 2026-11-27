@@ -1,0 +1,4 @@
+event,peril,happened,report_delivered,paid_on,days_after_event,amount_usd
+EQ-HZ-001,earthquake,2027-03-01,2027-03-02,2027-03-30,29,52500000.0000
+EQ-HZ-002,earthquake,2027-06-15,2027-06-16,2027-06-30,15,17500000.0000
+EP-HZ-001,extreme_precipitation,2027-07-04,2027-07-26,2027-08-31,58,10000000.00

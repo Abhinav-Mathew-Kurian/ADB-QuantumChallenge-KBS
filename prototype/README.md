@@ -22,6 +22,23 @@ The application has one page, **Joint wipe-out**, laid out as seven chapters. It
 - calibration;
 - a check of every headline figure against the frozen run.
 
+### We also have: the catastrophe bond digital twin
+
+After the joint wipe-out page, the application also has a **Catastrophe bond digital twin** page with three views:
+- **Joint event, both notes.** Events entered once and read by each note.
+- **Joint synthetic term.** A synthetic three-year term on both notes.
+- **One note, your events.**
+
+| What it shows | Screens |
+|---|---|
+| The note: US$80m = US$70m earthquake cover + US$10m rainfall cover, and the date the bond started | [15](screens/15-twin-the-note.png) |
+| The covered-area map: each 0.5° payout box, and where each quake lands | [16](screens/16-twin-map.png) |
+| Payout ladders: the minimum magnitude for each 25% step, shallow and deep, with the step reached | [17](screens/17-twin-payout-ladder.png) |
+| The rainfall rule, the payment calendar from the bond's start, and the projected payment date and days for each payout | [18](screens/18-twin-payment-calendar-projected-days.png) |
+| Interest per period, marked *calculated* (published SOFR Index) or *projected* (assumed rate) | [19](screens/19-twin-interest-calculated-projected.png) |
+| The quantum estimate after each event for one note, and the circuit block by block | [20](screens/20-twin-quantum-one-note.png), [21](screens/21-twin-circuit-blocks.png) |
+| Joint events on the map, both notes on one time axis (each line labelled), and the quantum estimate for both notes | [22](screens/22-twin-joint-events-map.png), [23](screens/23-twin-both-notes-one-axis.png), [24](screens/24-twin-quantum-both-notes.png) |
+
 ## 2. Components
 
 ```
@@ -51,6 +68,7 @@ The application has one page, **Joint wipe-out**, laid out as seven chapters. It
 | **Classical samplers** | Monte Carlo, Sobol, stratified, importance sampling, cross-entropy IS, structured IS |
 | **DCE scoring** | Decision, Confidence (precision, reliability, integrity, provenance, corroboration) and the Evidence Object |
 | **Worst-case sampler** | Amplitude-amplified sampling of the joint tail, checked against exact conditional fractions |
+| **Digital twin service** (we also have) | The two notes' contract and cashflow engine: event ledger, qualification, payout, principal, interest, redemption, joint events, synthetic catalogue, evidence and replay |
 | **Evidence gateway** | Authentication and roles. Stores every run immutably, keeps the DCE ledger, runs four-eyes review, reproduces runs from records, exports reports, runs background jobs. Waits (with a bound) when the simulator is busy instead of failing the request. |
 
 ## 3. Interfaces (shape only)
@@ -74,6 +92,16 @@ The application has one page, **Joint wipe-out**, laid out as seven chapters. It
 | GET | `/api/workflow/runs/:id/report` | Markdown report generated only from stored evidence |
 | POST | `/api/workflow/runs/:id/reproduce` | Re-run from the stored request and compare 8 stored outputs |
 | POST | `/api/workflow/budget-study` | Equal-budget study |
+
+**We also have: digital twin (through the gateway):**
+
+| Method | Route | Purpose |
+|---|---|---|
+| GET | `/api/twin/instruments` | The two notes and their terms |
+| POST | `/api/twin/instruments/:id/scenarios` | Run a scenario of events on one note |
+| POST | `/api/twin/joint/runs` | Run joint events on both notes |
+| GET | `/api/twin/runs/:id` | A run: events, principal, cashflows, exhaustion state, evidence |
+| POST | `/api/adb/conditional` | One quantum estimate per checkpoint (state after an event, years left) |
 
 **Run request** (example):
 

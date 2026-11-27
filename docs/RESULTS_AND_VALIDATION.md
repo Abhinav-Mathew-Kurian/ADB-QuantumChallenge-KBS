@@ -156,3 +156,54 @@ Each one was fixed at its cause and covered by a regression test:
 - **No wall-clock advantage.** See the fault-tolerant estimate in [RESOURCE_PROFILE.md](RESOURCE_PROFILE.md) §5.
 - **Model-conditioned.** Results depend on the brief's model structure and the published hazard tables.
 - **Illustrative parameters** in the extensions (cascade probabilities, countries beyond the two calibrated ones) are labelled as such and are not calibrated to data.
+
+## 6. We also have: the catastrophe bond digital twin
+
+All figures below are exported by script from live runs into [`../evidence/sample-results/`](../evidence/sample-results/) (files starting `twin-`). Quantum estimates are ideal simulation on Qiskit Aer.
+
+### 6.1 One note: the Kyrgyz note with two quakes and a rainfall
+
+| Event | Happened | Contract result | Paid | Principal cut on | Days after the event |
+|---|---|---|---|---|---|
+| Quake, Mw 8.4, 3.5 km deep | 2027-03-01 | 75% step | US$52.5m | 2027-03-30 | 29 |
+| Quake, Mw 8.6, 2.2 km deep | 2027-06-15 | 100% step, capped by the US$17.5m of cover left | US$17.5m | 2027-06-30 | 15 |
+| Quake, Mw 8.0, report not accepted | 2027-07-01 | qualifies (100%), but no accepted report | nothing | – | – |
+| Rainfall, index 1.40 > 0.85 | 2027-07-04 | triggered | US$10.0m | 2027-08-31 | 58 |
+
+Interest periods up to 2026-11-30 are *calculated* from the published SOFR Index; later periods are *projected* at the assumed rate ([`twin-interest-schedule.csv`](../evidence/sample-results/twin-interest-schedule.csv)).
+
+### 6.2 Both notes: two quakes and a rainfall, months apart
+
+| Event | Kyrgyz note | Tajik note |
+|---|---|---|
+| Quake, Mw 7.7, Fergana Valley (2027-03-10) | 25% → US$17.5m | 50% → US$35.0m |
+| Quake, Mw 7.6, south (2027-09-14) | not qualified | 50% → US$35.0m |
+| Rainfall (2028-05-04) | triggered → US$10.0m | not triggered |
+| **Principal left** | **US$52.5m** | **US$10.0m** |
+
+### 6.3 Quantum, event by event (IQAE, 13 qubits)
+
+| Outcome | Checkpoint | Estimate | 95% interval | Exact | Oracle calls |
+|---|---|---|---|---|---|
+| Kyrgyz note wiped out | at issue | 1 in 465 | 1 in 478 to 1 in 449 | 1 in 472 | 7,380 |
+| | after the first quake | 1 in 285 | 1 in 289 to 1 in 281 | 1 in 285 | 16,440 |
+| | earthquake cover used up | 3.71% | 3.70% to 3.72% | 3.71% | 26,100 |
+| | after the rainfall | certain (settled, no circuit) | – | 1 | – |
+| Both notes wiped out | at issue | 1 in 31,700 | 1 in 33,900 to 1 in 30,000 | 1 in 31,600 | 38,550 |
+| | after the joint quake | 1 in 32,700 | 1 in 35,700 to 1 in 29,700 | 1 in 31,700 | 28,170 |
+| | after the second quake | 1 in 3,950 | 1 in 3,990 to 1 in 3,900 | 1 in 3,930 | 73,350 |
+| | after the rainfall | 1 in 2,860 | 1 in 2,900 to 1 in 2,830 | 1 in 2,860 | 52,260 |
+
+The exact value is inside the interval at every checkpoint ([`twin-quantum-per-event.csv`](../evidence/sample-results/twin-quantum-per-event.csv)).
+
+### 6.4 Validation
+
+| Check | Result |
+|---|---|
+| Published historical earthquakes replayed through the contract | 21 of 21 give their published payout |
+| States of the probability model | all 100 reproduced |
+| Synthetic catalogue vs ADB's reference values | 25 of 25 targets, 1,000,000 terms per scenario, max \|z\| 1.47 |
+| Replay of every run | identical output hash |
+| Automated tests | twin 287; quantum service 464; gateway 30; UI unit 50; browser end-to-end 97 |
+
+The digital twin is an analytical mirror of the contracts, not the appointed calculation agent. Its outputs are model estimates, and its runs are illustrative until the licensed hazard data and the calculation agent's materials are loaded.

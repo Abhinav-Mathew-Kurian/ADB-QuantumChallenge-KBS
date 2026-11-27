@@ -57,10 +57,13 @@ ADB-QuantumChallenge-KBS/
 │   ├── Model run video.mp4        narrated demo film
 │   ├── captions_en.srt            subtitles
 │   ├── poster.jpg
-│   └── sample-results/            CSV/JSON exported from the frozen run and the benchmark evidence
+│   ├── Catastrophe bond digital twin.mp4   narrated film of the digital twin
+│   ├── twin_captions_en.srt       its subtitles
+│   ├── twin_poster.jpg
+│   └── sample-results/            CSV/JSON exported from the frozen run, the benchmark evidence and the digital twin
 └── prototype/
     ├── README.md                  what the prototype does, its components and interfaces (no code)
-    └── screens/                   14 screenshots of the running application, in storyboard order
+    └── screens/                   14 screenshots of the joint wipe-out page in storyboard order, then 10 of the digital twin
 ```
 
 ## How the prototype works (short)
@@ -74,6 +77,27 @@ ADB-QuantumChallenge-KBS/
 7. **Worst-case drivers.** Amplitude amplification draws 1,000 wipe-out scenarios from the same frozen model at 279 queries each, where rejection sampling would need about 31,600 tries each.
 
 Details: [docs/TECHNICAL_OVERVIEW.md](docs/TECHNICAL_OVERVIEW.md).
+
+## We also have: the catastrophe bond digital twin
+
+After the joint wipe-out setup above, we also have a **contract digital twin of the two ADB notes**. It takes events, real or assumed, and applies each note's own contract rules to them. Every state the quantum circuit uses then comes from what the contract would actually do.
+
+Each note is US$80m (US$70m earthquake cover plus US$10m rainfall cover), issued 30 April 2026.
+
+| Item | Value |
+|---|---|
+| Event to cash | Each quake is judged by its epicentre against the note's minimum-magnitude table for its 0.5° box (shallow up to 40 km, deep 40–125 km). It pays in 25% steps, capped by the cover left. Rainfall pays US$10m once above an index of 0.85. Principal is cut on the first payment date at least five business days after the report. Interest is compounded SOFR, marked *calculated* or *projected* |
+| Validation | 21 of 21 published historical earthquakes replay to their published payout; all 100 states of the probability model reproduced; a synthetic catalogue agrees with ADB's reference values on 25 of 25 targets (1,000,000 terms per scenario, max \|z\| 1.47) |
+| One note (Kyrgyz, two quakes and a rainfall) | The first quake reaches the 75% step (US$52.5m), paid **29 days** after it happened. The second is capped at the US$17.5m left. The rainfall pays US$10m. Principal goes from US$80m to zero |
+| Both notes (two quakes and a rainfall, months apart) | One quake pays the Kyrgyz note 25% and the Tajik note 50%. The other pays only the Tajik note. The rainfall triggers only in the Kyrgyz Republic. The Kyrgyz note keeps **US$52.5m**, the Tajik note **US$10.0m** |
+| Quantum, event by event | After every event the same 13-qubit circuit restarts from where the notes stand. Both notes wiped out: **1 in 31,700** at issue → **1 in 2,860** after the events. Kyrgyz note wiped out: **1 in 465** → 3.71% once its quake cover is used up → certain. Every 95% interval contains the exact value |
+| Evidence | Every run is hashed, replayed once to prove it is reproducible, and recorded in a hash-chained event ledger |
+
+[![Catastrophe bond digital twin: click to play](evidence/twin_poster.jpg)](evidence/Catastrophe%20bond%20digital%20twin.mp4)
+
+**[▶ Catastrophe bond digital twin](evidence/Catastrophe%20bond%20digital%20twin.mp4)** (4 min 53 s, 1080p60, narrated; [download](https://github.com/Abhinav-Mathew-Kurian/ADB-QuantumChallenge-KBS/raw/main/evidence/Catastrophe%20bond%20digital%20twin.mp4)). It has an English subtitle track, also available as [`twin_captions_en.srt`](evidence/twin_captions_en.srt). Like the first film, it was recorded frame by frame from the live application. Its four chapters: the Kyrgyz note alone · quantum for one note · joint events on both notes · quantum for both notes.
+
+Details: [docs/TECHNICAL_OVERVIEW.md §12](docs/TECHNICAL_OVERVIEW.md#12-we-also-have-the-catastrophe-bond-digital-twin) · results: [docs/RESULTS_AND_VALIDATION.md §6](docs/RESULTS_AND_VALIDATION.md#6-we-also-have-the-catastrophe-bond-digital-twin) · screens 15–24 in [`prototype/screens/`](prototype/screens/).
 
 ## What is withheld
 
@@ -89,6 +113,7 @@ The code is available to the challenge organisers and judges on request. Every n
 
 - Phase 1 prototype: complete and frozen (the solver fingerprint, request and expected outputs are recorded in [`evidence/sample-results/joint-wipeout-frozen-run.json`](evidence/sample-results/joint-wipeout-frozen-run.json)).
 - Tests at freeze: 443 Python tests, 19 gateway tests, 15 UI unit tests, 67 browser end-to-end checks (passed on consecutive runs), 18/18 pre-recording checks.
+- We also have the catastrophe bond digital twin (25–27 November 2026). Tests: 287 twin tests, 464 Python tests in the quantum service (including the per-event estimates), 30 gateway tests, 50 UI unit tests, 97 browser end-to-end checks.
 - Next: [Phase 2 plan](docs/PHASE_2_PLAN.md), covering hardware execution, data calibration, larger portfolios, and evaluation with ADB staff.
 
 ---

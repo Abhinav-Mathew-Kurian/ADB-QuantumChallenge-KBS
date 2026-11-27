@@ -1,0 +1,159 @@
+1
+00:00:00,800 --> 00:00:01,915
+One earthquake.
+
+2
+00:00:01,955 --> 00:00:02,994
+Two countries.
+
+3
+00:00:03,034 --> 00:00:04,688
+Two catastrophe bonds.
+
+4
+00:00:04,728 --> 00:00:07,461
+What does the contract actually pay?
+
+5
+00:00:09,000 --> 00:00:22,064
+In 2026, the Asian Development Bank issued two disaster-relief notes for the Kyrgyz Republic and Tajikistan, USD 80 million each, both starting on 30 April.
+
+6
+00:00:22,104 --> 00:00:29,036
+Each holds USD 70 million of earthquake cover and USD 10 million of rainfall cover.
+
+7
+00:00:29,076 --> 00:00:35,000
+This catastrophe bond digital twin applies their rules, event by event.
+
+8
+00:00:36,400 --> 00:00:38,993
+First, the Kyrgyz note on its own.
+
+9
+00:00:39,033 --> 00:00:45,267
+Three earthquakes and one rainfall period, entered with their real hazard inputs:
+
+10
+00:00:45,307 --> 00:00:47,668
+magnitude, depth and epicentre.
+
+11
+00:00:47,708 --> 00:00:52,160
+Each quake lands in a half-degree box of the covered area.
+
+12
+00:00:57,000 --> 00:01:00,487
+Every box has its own payout ladder.
+
+13
+00:01:00,527 --> 00:01:08,620
+The first quake, magnitude 8.4 and shallow, reaches the 75% step: USD 52.5 million.
+
+14
+00:01:08,660 --> 00:01:19,691
+The second reaches 100%, but only USD 17.5 million of earthquake cover is left, so the contract caps the payment.
+
+15
+00:01:28,500 --> 00:01:35,481
+Rainfall follows one rule: an index above 0.8 five pays the full USD 10 million, once.
+
+16
+00:01:35,521 --> 00:01:36,950
+Here it reads 1.4.
+
+17
+00:01:36,990 --> 00:01:47,155
+Each payout is paid on the first payment date at least five business days after its report, and the twin projects every date.
+
+18
+00:01:53,000 --> 00:01:59,486
+Play the term, and the principal steps down, cut by cut, from USD 80 million to zero.
+
+19
+00:01:59,526 --> 00:02:03,556
+Interest is only ever paid on what is still invested:
+
+20
+00:02:03,596 --> 00:02:10,236
+periods the published SOFR index already covers are calculated, the rest are projected.
+
+21
+00:02:17,000 --> 00:02:23,576
+Every run is replayed to prove it reproduces exactly, and sealed in a hash-chained ledger.
+
+22
+00:02:27,000 --> 00:02:30,732
+Now the quantum step, for this note alone.
+
+23
+00:02:30,772 --> 00:02:43,486
+After each event, a 13-qubit circuit restarts the risk model from where the note stands, and estimates the chance it is wiped out by maturity:
+
+24
+00:02:43,526 --> 00:02:49,773
+1 in 465 at issue, near 4% once the quake cover is gone, then certain.
+
+25
+00:02:55,000 --> 00:02:56,136
+Block by block:
+
+26
+00:02:56,176 --> 00:03:07,431
+the circuit loads the future over the years left, writes the note's payoff into one qubit, and the Grover amplifier sharpens it, round by round.
+
+27
+00:03:12,000 --> 00:03:17,610
+Now the joint view: each event is entered once and applied to both notes.
+
+28
+00:03:17,650 --> 00:03:24,112
+Two earthquakes and one rainfall period, months apart, across the two covered areas.
+
+29
+00:03:31,000 --> 00:03:34,993
+Each note reads each event against its own contract.
+
+30
+00:03:35,033 --> 00:03:40,266
+The Fergana quake pays the Kyrgyz note 25% and the Tajik note fifty.
+
+31
+00:03:40,306 --> 00:03:43,679
+The southern quake pays only the Tajik note.
+
+32
+00:03:43,719 --> 00:03:47,556
+The rainfall triggers only in the Kyrgyz Republic.
+
+33
+00:03:54,400 --> 00:03:59,918
+On one time axis, each note steps down on its own payment dates.
+
+34
+00:03:59,958 --> 00:04:03,305
+The Kyrgyz note keeps USD 52.5 million.
+
+35
+00:04:03,345 --> 00:04:09,036
+The Tajik note has used its whole earthquake cover, and keeps ten.
+
+36
+00:04:14,000 --> 00:04:18,959
+In the joint view, the same circuit reads both notes at once.
+
+37
+00:04:18,999 --> 00:04:31,499
+The chance that both are wiped out moves from 1 in 32,000 at issue to under 1 in 3,000 after the rainfall, each estimate checked against the exact value.
+
+38
+00:04:39,000 --> 00:04:44,421
+The contract, event by event, with the proof behind every number.
+
+39
+00:04:44,461 --> 00:04:45,009
+Tandem.
+
+40
+00:04:45,049 --> 00:04:45,849
+Thank you.

@@ -1,0 +1,7 @@
+note,event,peril,qualification,payout_rate,paid_usd_after_cap,principal_reduced_on,principal_after_usd
+Kyrgyz,EQ-JT-1,earthquake,QUALIFIED,0.25,17500000.0000,2027-04-30,62500000.0000
+Kyrgyz,EQ-JT-2,earthquake,NOT_QUALIFIED,,0,n/a,
+Kyrgyz,EP-JT-3,extreme_precipitation,QUALIFIED,1,10000000.00,2028-06-30,52500000.0000
+Tajik,EQ-JT-1,earthquake,QUALIFIED,0.50,35000000.0000,2027-04-30,45000000.0000
+Tajik,EQ-JT-2,earthquake,QUALIFIED,0.50,35000000.0000,2027-11-01,10000000.0000
+Tajik,EP-JT-3,extreme_precipitation,NOT_QUALIFIED,,0,n/a,

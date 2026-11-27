@@ -37,6 +37,12 @@ Phase 1 delivered a working two-country use case and a reproducible quantum-esti
 | WP7 User evaluation | W6–W10 | O7: sessions with ADB risk and treasury staff on the workflow and the DCE record; changes from their feedback | Evaluation note and revised workflow |
 | WP8 Documentation and business case | W9–W12 | Technical report, updated classical bottleneck analysis, business case, final demonstration | Final Phase 2 package |
 
+**We also have: the catastrophe bond digital twin** (built in Phase 1, 25–27 November 2026). Phase 2 extends it:
+- **Contract-grade runs** once the licensed earthquake and rainfall data and the calculation agent's materials are available (WP4).
+- **Estimators on the catalogue:** measure accuracy per query through the contract, on the synthetic event catalogue (WP5).
+- **Hardware:** run the per-event 13-qubit conditional circuits on hardware alongside the joint wipe-out circuit (WP3).
+- **User evaluation:** use it in the sessions with ADB risk and treasury staff, as the "what does the contract pay after this event" view (WP7).
+
 ## 3. Business case (outline)
 
 **Product.** A joint-tail risk engine for multi-country parametric programmes. It does exact, quantum and classical estimation behind one interface, and every number arrives as a reviewable DCE record that a risk committee can audit.

@@ -10,7 +10,7 @@ Each bond is wiped out in roughly two terms in a thousand. Shared earthquakes an
 
 This repository is the **public, sanitised companion** to the submission. It holds the documentation, the narrated demo film, sample results exported from the frozen run, and a description of the prototype. **It does not contain source code** (see [What is withheld](#what-is-withheld)).
 
-**Download video:** [Joint wipe-out video](https://github.com/Abhinav-Mathew-Kurian/ADB-QuantumChallenge-KBS/raw/main/evidence/Joint%20wipe-out%20video.mp4) · [Catastrophe bond digital twin](https://github.com/Abhinav-Mathew-Kurian/ADB-QuantumChallenge-KBS/raw/main/evidence/Catastrophe%20bond%20digital%20twin.mp4)
+**Demonstration videos:** [A. Joint Catastrophe Bond – Wipeout Model](https://vimeo.com/1247972575) · [B. Catastrophe Bond – Digital Twin](https://vimeo.com/1250586867)
 
 ---
 
@@ -33,9 +33,19 @@ Frozen demo run: ADB base case, standard precision, seeds 0 and 1, ideal simulat
 
 **Claim boundary.** These are model estimates from an ideal simulator. **No quantum hardware was used.** The comparison is accuracy **per query**, not wall-clock time: for two countries the exact classical calculation is still the fastest method. We claim no quantum advantage. The outputs are not prices, ratings, forecasts or investment advice.
 
-## Joint wipe-out video
+## Demonstration Video: Showcasing the work (A & B)
 
-**Joint wipe-out video**: [view source file](evidence/Joint%20wipe-out%20video.mp4) (4 min 36 s, 1080p60, narrated; [download](https://github.com/Abhinav-Mathew-Kurian/ADB-QuantumChallenge-KBS/raw/main/evidence/Joint%20wipe-out%20video.mp4)). It has an English subtitle track, also available as [`captions_en.srt`](evidence/captions_en.srt).
+**A. Joint Catastrophe Bond – Wipeout Model**
+
+[![Joint Catastrophe Bond – Wipeout Model: watch on Vimeo](evidence/poster.jpg)](https://vimeo.com/1247972575)
+
+[Watch on Vimeo](https://vimeo.com/1247972575) · [Download video](https://github.com/Abhinav-Mathew-Kurian/ADB-QuantumChallenge-KBS/raw/main/evidence/Joint%20wipe-out%20video.mp4)
+
+**B. Catastrophe Bond – Digital Twin**
+
+[![Catastrophe Bond – Digital Twin: watch on Vimeo](evidence/twin_poster.jpg)](https://vimeo.com/1250586867)
+
+[Watch on Vimeo](https://vimeo.com/1250586867) · [Download video](https://github.com/Abhinav-Mathew-Kurian/ADB-QuantumChallenge-KBS/raw/main/evidence/Catastrophe%20bond%20digital%20twin.mp4)
 
 The film was recorded frame by frame from the live application running the frozen model run. No frames are mocked up.
 
@@ -90,8 +100,6 @@ Each note is US$80m (US$70m earthquake cover plus US$10m rainfall cover), issued
 | Both notes (two quakes and a rainfall, months apart) | One quake pays the Kyrgyz note 25% and the Tajik note 50%. The other pays only the Tajik note. The rainfall triggers only in the Kyrgyz Republic. The Kyrgyz note keeps **US$52.5m**, the Tajik note **US$10.0m** |
 | Quantum, event by event | After every event the same 13-qubit circuit restarts from where the notes stand. Both notes wiped out: **1 in 31,700** at issue → **1 in 2,860** after the events. Kyrgyz note wiped out: **1 in 465** → 3.71% once its quake cover is used up → certain. Every 95% interval contains the exact value |
 | Evidence | Every run is hashed, replayed once to prove it is reproducible, and recorded in a hash-chained event ledger |
-
-**Catastrophe bond digital twin**: [view source file](evidence/Catastrophe%20bond%20digital%20twin.mp4) (4 min 53 s, 1080p60, narrated; [download](https://github.com/Abhinav-Mathew-Kurian/ADB-QuantumChallenge-KBS/raw/main/evidence/Catastrophe%20bond%20digital%20twin.mp4)). It has an English subtitle track, also available as [`twin_captions_en.srt`](evidence/twin_captions_en.srt). Like the first film, it was recorded frame by frame from the live application. Its four chapters: the Kyrgyz note alone · quantum for one note · joint events on both notes · quantum for both notes.
 
 Details: [docs/TECHNICAL_OVERVIEW.md §12](docs/TECHNICAL_OVERVIEW.md#12-we-also-have-the-catastrophe-bond-digital-twin) · results: [docs/RESULTS_AND_VALIDATION.md §6](docs/RESULTS_AND_VALIDATION.md#6-we-also-have-the-catastrophe-bond-digital-twin) · screens 15–24 in [`prototype/screens/`](prototype/screens/).
 

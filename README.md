@@ -10,7 +10,7 @@ Each bond is wiped out in roughly two terms in a thousand. Shared earthquakes an
 
 This repository is the **public, sanitised companion** to the submission. It holds the documentation, the narrated demo film, sample results exported from the frozen run, and a description of the prototype. **It does not contain source code** (see [What is withheld](#what-is-withheld)).
 
-**Download video:** [Model run video](https://github.com/Abhinav-Mathew-Kurian/ADB-QuantumChallenge-KBS/raw/main/evidence/Model%20run%20video.mp4) · [Catastrophe bond digital twin](https://github.com/Abhinav-Mathew-Kurian/ADB-QuantumChallenge-KBS/raw/main/evidence/Catastrophe%20bond%20digital%20twin.mp4)
+**Download video:** [Joint wipe-out video](https://github.com/Abhinav-Mathew-Kurian/ADB-QuantumChallenge-KBS/raw/main/evidence/Joint%20wipe-out%20video.mp4) · [Catastrophe bond digital twin](https://github.com/Abhinav-Mathew-Kurian/ADB-QuantumChallenge-KBS/raw/main/evidence/Catastrophe%20bond%20digital%20twin.mp4)
 
 ---
 
@@ -33,9 +33,9 @@ Frozen demo run: ADB base case, standard precision, seeds 0 and 1, ideal simulat
 
 **Claim boundary.** These are model estimates from an ideal simulator. **No quantum hardware was used.** The comparison is accuracy **per query**, not wall-clock time: for two countries the exact classical calculation is still the fastest method. We claim no quantum advantage. The outputs are not prices, ratings, forecasts or investment advice.
 
-## Model run video
+## Joint wipe-out video
 
-**Model run video**: [view source file](evidence/Model%20run%20video.mp4) (4 min 36 s, 1080p60, narrated; [download](https://github.com/Abhinav-Mathew-Kurian/ADB-QuantumChallenge-KBS/raw/main/evidence/Model%20run%20video.mp4)). It has an English subtitle track, also available as [`captions_en.srt`](evidence/captions_en.srt).
+**Joint wipe-out video**: [view source file](evidence/Joint%20wipe-out%20video.mp4) (4 min 36 s, 1080p60, narrated; [download](https://github.com/Abhinav-Mathew-Kurian/ADB-QuantumChallenge-KBS/raw/main/evidence/Joint%20wipe-out%20video.mp4)). It has an English subtitle track, also available as [`captions_en.srt`](evidence/captions_en.srt).
 
 The film was recorded frame by frame from the live application running the frozen model run. No frames are mocked up.
 
@@ -52,7 +52,7 @@ ADB-QuantumChallenge-KBS/
 │   ├── PHASE_2_PLAN.md            objectives, work packages, risks, resources
 │   └── AI_TOOLS_DISCLOSURE.md     which AI tools were used, for what, and how their output was controlled
 ├── evidence/
-│   ├── Model run video.mp4        narrated demo film
+│   ├── Joint wipe-out video.mp4        narrated demo film
 │   ├── captions_en.srt            subtitles
 │   ├── poster.jpg
 │   ├── Catastrophe bond digital twin.mp4   narrated film of the digital twin

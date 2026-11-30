@@ -10,7 +10,7 @@ Each bond is wiped out in roughly two terms in a thousand. Shared earthquakes an
 
 This repository is the **public, sanitised companion** to the submission. It holds the documentation, the narrated demo film, sample results exported from the frozen run, and a description of the prototype. **It does not contain source code** (see [What is withheld](#what-is-withheld)).
 
-**▶ Watch the [Model run video](#model-run-video).**
+**Watch the [Model run video](#model-run-video).**
 
 ---
 

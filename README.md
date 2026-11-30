@@ -35,9 +35,7 @@ Frozen demo run: ADB base case, standard precision, seeds 0 and 1, ideal simulat
 
 ## Model run video
 
-[![Model run video: click to play](evidence/poster.jpg)](evidence/Model%20run%20video.mp4)
-
-**[▶ Model run video](evidence/Model%20run%20video.mp4)** (4 min 36 s, 1080p60, narrated; [download](https://github.com/Abhinav-Mathew-Kurian/ADB-QuantumChallenge-KBS/raw/main/evidence/Model%20run%20video.mp4)). It has an English subtitle track, also available as [`captions_en.srt`](evidence/captions_en.srt).
+**Model run video**: [view source file](evidence/Model%20run%20video.mp4) (4 min 36 s, 1080p60, narrated; [download](https://github.com/Abhinav-Mathew-Kurian/ADB-QuantumChallenge-KBS/raw/main/evidence/Model%20run%20video.mp4)). It has an English subtitle track, also available as [`captions_en.srt`](evidence/captions_en.srt).
 
 The film was recorded frame by frame from the live application running the frozen model run. No frames are mocked up.
 
@@ -93,9 +91,7 @@ Each note is US$80m (US$70m earthquake cover plus US$10m rainfall cover), issued
 | Quantum, event by event | After every event the same 13-qubit circuit restarts from where the notes stand. Both notes wiped out: **1 in 31,700** at issue → **1 in 2,860** after the events. Kyrgyz note wiped out: **1 in 465** → 3.71% once its quake cover is used up → certain. Every 95% interval contains the exact value |
 | Evidence | Every run is hashed, replayed once to prove it is reproducible, and recorded in a hash-chained event ledger |
 
-[![Catastrophe bond digital twin: click to play](evidence/twin_poster.jpg)](evidence/Catastrophe%20bond%20digital%20twin.mp4)
-
-**[▶ Catastrophe bond digital twin](evidence/Catastrophe%20bond%20digital%20twin.mp4)** (4 min 53 s, 1080p60, narrated; [download](https://github.com/Abhinav-Mathew-Kurian/ADB-QuantumChallenge-KBS/raw/main/evidence/Catastrophe%20bond%20digital%20twin.mp4)). It has an English subtitle track, also available as [`twin_captions_en.srt`](evidence/twin_captions_en.srt). Like the first film, it was recorded frame by frame from the live application. Its four chapters: the Kyrgyz note alone · quantum for one note · joint events on both notes · quantum for both notes.
+**Catastrophe bond digital twin**: [view source file](evidence/Catastrophe%20bond%20digital%20twin.mp4) (4 min 53 s, 1080p60, narrated; [download](https://github.com/Abhinav-Mathew-Kurian/ADB-QuantumChallenge-KBS/raw/main/evidence/Catastrophe%20bond%20digital%20twin.mp4)). It has an English subtitle track, also available as [`twin_captions_en.srt`](evidence/twin_captions_en.srt). Like the first film, it was recorded frame by frame from the live application. Its four chapters: the Kyrgyz note alone · quantum for one note · joint events on both notes · quantum for both notes.
 
 Details: [docs/TECHNICAL_OVERVIEW.md §12](docs/TECHNICAL_OVERVIEW.md#12-we-also-have-the-catastrophe-bond-digital-twin) · results: [docs/RESULTS_AND_VALIDATION.md §6](docs/RESULTS_AND_VALIDATION.md#6-we-also-have-the-catastrophe-bond-digital-twin) · screens 15–24 in [`prototype/screens/`](prototype/screens/).
 

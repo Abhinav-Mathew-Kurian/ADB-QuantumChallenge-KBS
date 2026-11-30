@@ -10,7 +10,7 @@ Each bond is wiped out in roughly two terms in a thousand. Shared earthquakes an
 
 This repository is the **public, sanitised companion** to the submission. It holds the documentation, the narrated demo film, sample results exported from the frozen run, and a description of the prototype. **It does not contain source code** (see [What is withheld](#what-is-withheld)).
 
-**Videos:** [Model run video](evidence/Model%20run%20video.mp4) · [Catastrophe bond digital twin](evidence/Catastrophe%20bond%20digital%20twin.mp4) (each opens the source file on GitHub, with a download button).
+**Download video:** [Model run video](https://github.com/Abhinav-Mathew-Kurian/ADB-QuantumChallenge-KBS/raw/main/evidence/Model%20run%20video.mp4) · [Catastrophe bond digital twin](https://github.com/Abhinav-Mathew-Kurian/ADB-QuantumChallenge-KBS/raw/main/evidence/Catastrophe%20bond%20digital%20twin.mp4)
 
 ---
 
